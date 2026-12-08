@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#181412">
+  <title>Small Fragile Hearts — Victor Lundberg | My Favorite Song</title>
+  <style>
+    :root {
+      --bg-top: #181412;
+      --bg-bottom: #261f1c;
+      --card-bg: rgba(28, 23, 21, 0.78);
+      --card-border: rgba(214, 210, 202, 0.18);
+      --text: #f5f2ed;
+      --muted: #b5ada4;
+      --accent: #c9342d;
+      --accent-2: #e35d52;
+      --accent-soft: #e88479;
+      --accent-glow: rgba(201, 52, 45, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg-top);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      position: relative;
+    }
+
+    /* Ambient backdrop inspired by the misty sky, earth, and crimson rose petals */
+    .ambient-bg {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(214, 210, 202, 0.22), transparent 46%),
+        radial-gradient(circle at 76% 32%, rgba(201, 52, 45, 0.34), transparent 45%),
+        radial-gradient(circle at 48% 82%, rgba(90, 94, 72, 0.28), transparent 50%);
+      filter: blur(60px);
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-2%, 3%) scale(1.06); }
+    }
+
+    .player-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1040px, 100%);
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 85, 0, 0.16);
+      color: #ff8c42;
+      border: 1px solid rgba(255, 85, 0, 0.35);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    /* Left Column: Cover + SoundCloud Waveform Player */
+    .player-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .track-hero {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cover-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .cover-wrap.playing .cover-img {
+      transform: scale(1.06);
+    }
+
+    .track-meta h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      line-height: 1.2;
+    }
+
+    .track-artist {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    .track-hint {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .play-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px var(--accent-glow);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 26px rgba(201, 52, 45, 0.52);
+    }
+
+    .play-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .waveform-box {
+      position: relative;
+      flex: 1;
+      height: 92px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+
+    #waveformCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hover-time {
+      position: absolute;
+      top: -26px;
+      transform: translateX(-50%);
+      background: #1c1715;
+      color: #f5f2ed;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid rgba(214, 210, 202, 0.25);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .waveform-box:hover .hover-time {
+      opacity: 1;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .time-current {
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .skip-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .ctrl-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.92);
+    }
+
+    .ctrl-btn.active {
+      color: var(--accent-soft);
+      background: rgba(201, 52, 45, 0.18);
+    }
+
+    .volume-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .volume-slider {
+      width: 88px;
+      height: 4px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Right Column: Synced Lyrics */
+    .lyrics-panel {
+      background: rgba(20, 16, 15, 0.56);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      height: 410px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lyrics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lyrics-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4rem 0.25rem 6rem;
+      scroll-behavior: smooth;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+      scrollbar-width: none;
+    }
+
+    .lyrics-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lyric-line {
+      padding: 0.55rem 0.65rem;
+      margin: 0.25rem 0;
+      border-radius: 10px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: rgba(248, 250, 252, 0.34);
+      filter: blur(1.1px);
+      transform: scale(0.97);
+      transform-origin: left center;
+      cursor: pointer;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease,
+        color 0.35s ease,
+        background-color 0.25s ease;
+    }
+
+    .lyric-line:hover {
+      filter: blur(0px);
+      color: rgba(248, 250, 252, 0.78);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .lyric-line.past {
+      color: rgba(248, 250, 252, 0.26);
+      filter: blur(1.3px);
+    }
+
+    .lyric-line.active {
+      filter: blur(0px);
+      transform: scale(1.03);
+      color: rgba(248, 250, 252, 0.45);
+    }
+
+    /* Word-by-word LyricsPlus sweep */
+    .lyric-word {
+      display: inline-block;
+      margin-right: 0.28em;
+      transition: color 0.18s ease, text-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    .lyric-line.active .lyric-word.sung {
+      color: #f5f2ed;
+      text-shadow: 0 0 18px rgba(232, 132, 121, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .lyric-line.instrumental {
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      color: rgba(232, 132, 121, 0.52);
+    }
+
+    .lyric-line.instrumental.active {
+      color: var(--accent-soft);
+    }
+
+    @media (max-width: 840px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lyrics-panel {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0.85rem 0.65rem;
+      }
+
+      .player-shell {
+        padding: 1.15rem;
+        border-radius: 18px;
+      }
+
+      .track-hero {
+        gap: 0.9rem;
+      }
+
+      .cover-wrap {
+        width: 84px;
+        height: 84px;
+        border-radius: 12px;
+      }
+
+      .play-btn {
+        width: 48px;
+        height: 48px;
+      }
+
+      .ctrl-btn {
+        width: 42px;
+        height: 42px;
+      }
+
+      .lyrics-panel {
+        height: 290px;
+        padding: 0.85rem 1rem;
+      }
+
+      .lyric-line {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="player-shell">
+    <div class="top-bar">
+      <a href="../index.html#projects" class="back-link" id="backToPortfolio">&larr; Back to Portfolio</a>
+    </div>
+
+    <div class="main-grid">
+      <!-- Left: SoundCloud-style Waveform Player -->
+      <section class="player-panel" aria-label="Audio Player">
+        <div>
+          <div class="track-hero">
+            <div class="cover-wrap" id="coverWrap">
+              <img src="album-cover.jpg" alt="Small Fragile Hearts Album Cover" class="cover-img">
+            </div>
+            <div class="track-meta">
+              <h1>Small Fragile Hearts</h1>
+              <p class="track-artist">Victor Lundberg</p>
+              <p class="track-hint">Click or drag waveform to skip &bull; Click any lyric line to jump</p>
+            </div>
+          </div>
+
+          <div class="play-row">
+            <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play song">
+              <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+              </svg>
+            </button>
+
+            <div class="waveform-box" id="waveformBox" role="slider" aria-label="Audio seek waveform" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <canvas id="waveformCanvas"></canvas>
+              <div class="hover-time" id="hoverTime">0:00</div>
+            </div>
+          </div>
+
+          <div class="time-row">
+            <span class="time-current" id="currentTime">0:00</span>
+            <span id="totalDuration">0:00</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="controls-bar">
+            <div class="skip-controls">
+              <button type="button" class="ctrl-btn" id="skipBackBtn" aria-label="Skip back 10 seconds" title="Back 10s">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11.99 5V1l-5 5 5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6h-2c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                </svg>
+              </button>
+              <button type="button" class="ctrl-btn" id="skipFwdBtn" aria-label="Skip forward 10 seconds" title="Forward 10s">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.01 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
+                </svg>
+              </button>
+              <button type="button" class="ctrl-btn active" id="loopBtn" aria-pressed="true" aria-label="Toggle loop" title="Repeat">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="volume-controls">
+              <button type="button" class="ctrl-btn" id="muteBtn" aria-label="Mute or unmute" title="Mute">
+                <svg id="volOnIcon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg id="volOffIcon" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+              </button>
+              <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.02" value="0.85" aria-label="Volume">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Lyrics -->
+      <section class="lyrics-panel" aria-label="Lyrics">
+        <div class="lyrics-scroll" id="lyricsScroll"></div>
+      </section>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata" loop>
+      <source src="favorite-song.mp3" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+  </main>
+
+  <script>
+    (() => {
+      const audio = document.getElementById("audioPlayer");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const playIcon = document.getElementById("playIcon");
+      const pauseIcon = document.getElementById("pauseIcon");
+      const coverWrap = document.getElementById("coverWrap");
+      const waveformBox = document.getElementById("waveformBox");
+      const canvas = document.getElementById("waveformCanvas");
+      const ctx = canvas.getContext("2d");
+      const hoverTimeEl = document.getElementById("hoverTime");
+      const currentTimeEl = document.getElementById("currentTime");
+      const totalDurationEl = document.getElementById("totalDuration");
+      const skipBackBtn = document.getElementById("skipBackBtn");
+      const skipFwdBtn = document.getElementById("skipFwdBtn");
+      const loopBtn = document.getElementById("loopBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const volOnIcon = document.getElementById("volOnIcon");
+      const volOffIcon = document.getElementById("volOffIcon");
+      const volumeSlider = document.getElementById("volumeSlider");
+      const lyricsScroll = document.getElementById("lyricsScroll");
+      const backToPortfolio = document.getElementById("backToPortfolio");
+
+      if (backToPortfolio) {
+        backToPortfolio.addEventListener("click", (e) => {
+          e.preventDefault();
+          cancelAnimationFrame(rafId);
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+          window.location.href = "../index.html#projects";
+        });
+      }
+
+      // Synced lyrics for "Small Fragile Hearts" by Victor Lundberg (aligned to favorite-song.mp3)
+      const LYRICS = [
+        { time: 0, end: 25.0, text: "• • •", instrumental: true },
+        { time: 25.2, end: 31.8, text: "In the corner of the crowded room" },
+        { time: 31.8, end: 37.8, text: "Your eyes meet mine" },
+        { time: 37.8, end: 44.2, text: "Conversations fill the air" },
+        { time: 44.2, end: 49.8, text: "Lost in space and time" },
+        { time: 49.8, end: 54.4, text: "I don't ask for your name" },
+        { time: 54.4, end: 62.0, text: "It's already carved in the air" },
+        { time: 62.0, end: 67.2, text: "I won't light a flame" },
+        { time: 67.2, end: 76.0, text: "It's already burning when you are near" },
+        { time: 76.0, end: 82.5, text: "Taking steps to keep my distance" },
+        { time: 82.5, end: 88.2, text: "I don't wanna fall" },
+        { time: 88.2, end: 94.8, text: "Am I strong enough to guide my heart" },
+        { time: 94.8, end: 100.8, text: "Away from it all" },
+        { time: 100.8, end: 105.2, text: "I won't call your name" },
+        { time: 105.2, end: 113.0, text: "It's already carved in the air" },
+        { time: 113.0, end: 118.2, text: "I won't light the flame" },
+        { time: 118.2, end: 126.0, text: "It's already burning when you are near" },
+        { time: 126.0, end: 130.0, text: "Do we all" },
+        { time: 130.0, end: 136.2, text: "So slowly lose control" },
+        { time: 136.2, end: 142.8, text: "As emotions overflow" },
+        { time: 142.8, end: 150.8, text: "Falling into the unknown" },
+        { time: 150.8, end: 155.0, text: "Or do we all" },
+        { time: 155.0, end: 161.2, text: "Guard our small, fragile hearts" },
+        { time: 161.2, end: 167.8, text: "As we're softly breaking apart" },
+        { time: 167.8, end: 174.2, text: "Afraid to give in to the start" },
+        { time: 174.2, end: 181.5, text: "And open up our hearts" },
+        { time: 181.5, end: 227.0, text: "• • • Instrumental • • •", instrumental: true },
+        { time: 227.0, end: 231.0, text: "Do we all" },
+        { time: 231.0, end: 237.2, text: "So slowly lose control" },
+        { time: 237.2, end: 243.8, text: "As emotions overflow" },
+        { time: 243.8, end: 251.5, text: "Falling into the unknown" },
+        { time: 251.5, end: 255.8, text: "Or do we all" },
+        { time: 255.8, end: 262.0, text: "Guard our small, fragile hearts" },
+        { time: 262.0, end: 268.5, text: "As we're softly breaking apart" },
+        { time: 268.5, end: 274.8, text: "Afraid to give in to the start" },
+        { time: 274.8, end: 283.5, text: "And open up our hearts" },
+        { time: 283.5, end: 311.0, text: "• • •", instrumental: true }
+      ];
+
+      const BAR_COUNT = 100;
+      let peaks = [];
+      let hoverRatio = null;
+      let isDragging = false;
+      let audioDuration = 0;
+      let activeLineIdx = -1;
+      let rafId = null;
+
+      audio.volume = Number(volumeSlider.value);
+
+      // Build LyricsPlus DOM
+      const lineElements = LYRICS.map((line, index) => {
+        const div = document.createElement("div");
+        div.className = "lyric-line" + (line.instrumental ? " instrumental" : "");
+        div.dataset.index = String(index);
+
+        if (line.instrumental) {
+          div.textContent = line.text;
+        } else {
+          const words = line.text.split(" ");
+          words.forEach((word) => {
+            const span = document.createElement("span");
+            span.className = "lyric-word";
+            span.textContent = word;
+            div.appendChild(span);
+          });
+        }
+
+        div.addEventListener("click", () => {
+          audio.currentTime = line.time;
+          if (audio.paused) audio.play();
+          syncLyrics();
+          drawWaveform();
+        });
+
+        lyricsScroll.appendChild(div);
+        return div;
+      });
+
+      function syncLyrics() {
+        const t = audio.currentTime;
+        let foundIdx = -1;
+
+        for (let i = 0; i < LYRICS.length; i++) {
+          if (t >= LYRICS[i].time && t < LYRICS[i].end) {
+            foundIdx = i;
+            break;
+          }
+        }
+
+        if (foundIdx !== activeLineIdx) {
+          activeLineIdx = foundIdx;
+          lineElements.forEach((el, idx) => {
+            el.classList.toggle("active", idx === activeLineIdx);
+            el.classList.toggle("past", activeLineIdx !== -1 && idx < activeLineIdx);
+            if (idx !== activeLineIdx) {
+              el.querySelectorAll(".lyric-word").forEach((w) => w.classList.remove("sung"));
+            }
+          });
+
+          if (activeLineIdx !== -1) {
+            const activeEl = lineElements[activeLineIdx];
+            const targetTop = activeEl.offsetTop - lyricsScroll.clientHeight / 2 + activeEl.clientHeight / 2;
+            lyricsScroll.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+          }
+        }
+
+        // Word-by-word progressive highlight for active line
+        if (activeLineIdx !== -1 && !LYRICS[activeLineIdx].instrumental) {
+          const line = LYRICS[activeLineIdx];
+          const wordEls = lineElements[activeLineIdx].querySelectorAll(".lyric-word");
+          const lineDur = Math.max(0.5, line.end - line.time);
+          const progress = Math.min(1, Math.max(0, (t - line.time) / (lineDur * 0.88)));
+          const sungCount = Math.ceil(progress * wordEls.length);
+
+          wordEls.forEach((wordEl, idx) => {
+            wordEl.classList.toggle("sung", idx < sungCount);
+          });
+        }
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+      }
+
+      function generateFallbackPeaks(count) {
+        const arr = [];
+        for (let i = 0; i < count; i++) {
+          const v = 0.28 + 0.55 * Math.abs(Math.sin(i * 0.27) * Math.cos(i * 0.09));
+          arr.push(Math.min(1, Math.max(0.14, v)));
+        }
+        return arr;
+      }
+
+      peaks = generateFallbackPeaks(BAR_COUNT);
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = waveformBox.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWaveform();
+      }
+
+      function drawWaveform() {
+        const rect = waveformBox.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        if (!width || !height) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const totalBars = peaks.length;
+        const step = width / totalBars;
+        const barWidth = Math.max(2, step * 0.66);
+        const duration = audio.duration || audioDuration || 0;
+        const progress = duration > 0 ? audio.currentTime / duration : 0;
+        const splitY = height * 0.68;
+
+        for (let i = 0; i < totalBars; i++) {
+          const x = i * step;
+          const barRatio = (i + 0.5) / totalBars;
+          const amp = peaks[i];
+          const topH = Math.max(4, amp * (splitY - 4));
+          const botH = Math.max(2, amp * (height - splitY - 6));
+
+          let topColor = "rgba(214, 210, 202, 0.32)";
+          let botColor = "rgba(214, 210, 202, 0.14)";
+
+          if (barRatio <= progress) {
+            const grad = ctx.createLinearGradient(0, 0, 0, splitY);
+            grad.addColorStop(0, "#e35d52");
+            grad.addColorStop(1, "#b82925");
+            topColor = grad;
+            botColor = "rgba(201, 52, 45, 0.36)";
+          } else if (hoverRatio !== null && barRatio <= hoverRatio) {
+            topColor = "rgba(227, 93, 82, 0.55)";
+            botColor = "rgba(227, 93, 82, 0.22)";
+          }
+
+          ctx.fillStyle = topColor;
+          ctx.beginPath();
+          ctx.roundRect(x, splitY - topH, barWidth, topH, 2);
+          ctx.fill();
+
+          ctx.fillStyle = botColor;
+          ctx.beginPath();
+          ctx.roundRect(x, splitY + 2, barWidth, botH, 2);
+          ctx.fill();
+        }
+      }
+
+      async function loadRealWaveform() {
+        try {
+          const response = await fetch("favorite-song.mp3");
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const arrayBuffer = await response.arrayBuffer();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AudioCtx();
+          const decoded = await audioCtx.decodeAudioData(arrayBuffer);
+
+          audioDuration = decoded.duration;
+          if (!audio.duration) {
+            totalDurationEl.textContent = formatTime(audioDuration);
+          }
+
+          const channelData = decoded.getChannelData(0);
+          const blockSize = Math.floor(channelData.length / BAR_COUNT);
+          const computed = [];
+          let maxPeak = 0;
+
+          for (let i = 0; i < BAR_COUNT; i++) {
+            const start = i * blockSize;
+            let sum = 0;
+            for (let j = 0; j < blockSize; j++) {
+              sum += Math.abs(channelData[start + j] || 0);
+            }
+            const avg = sum / blockSize;
+            if (avg > maxPeak) maxPeak = avg;
+            computed.push(avg);
+          }
+
+          peaks = computed.map((v) => Math.max(0.12, maxPeak > 0 ? v / maxPeak : 0.2));
+          drawWaveform();
+          audioCtx.close();
+        } catch (err) {
+          // Fallback waveform remains active
+        }
+      }
+
+      function seekFromClientX(clientX) {
+        const rect = waveformBox.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        const duration = audio.duration || audioDuration;
+        if (duration > 0) {
+          audio.currentTime = ratio * duration;
+          currentTimeEl.textContent = formatTime(audio.currentTime);
+          waveformBox.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+          syncLyrics();
+          drawWaveform();
+        }
+      }
+
+      function tick() {
+        syncLyrics();
+        drawWaveform();
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        if (!audio.paused) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      playPauseBtn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play();
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener("play", () => {
+        playIcon.style.display = "none";
+        pauseIcon.style.display = "block";
+        playPauseBtn.setAttribute("aria-label", "Pause song");
+        coverWrap.classList.add("playing");
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(tick);
+      });
+
+      audio.addEventListener("pause", () => {
+        playIcon.style.display = "block";
+        pauseIcon.style.display = "none";
+        playPauseBtn.setAttribute("aria-label", "Play song");
+        coverWrap.classList.remove("playing");
+        cancelAnimationFrame(rafId);
+      });
+
+      audio.addEventListener("loadedmetadata", () => {
+        totalDurationEl.textContent = formatTime(audio.duration);
+        syncLyrics();
+        drawWaveform();
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        syncLyrics();
+        drawWaveform();
+      });
+
+      waveformBox.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        waveformBox.setPointerCapture(e.pointerId);
+        seekFromClientX(e.clientX);
+      });
+
+      waveformBox.addEventListener("pointermove", (e) => {
+        const rect = waveformBox.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        hoverRatio = ratio;
+        const duration = audio.duration || audioDuration;
+        hoverTimeEl.style.left = `${ratio * 100}%`;
+        hoverTimeEl.textContent = formatTime(ratio * duration);
+
+        if (isDragging) {
+          seekFromClientX(e.clientX);
+        } else {
+          drawWaveform();
+        }
+      });
+
+      waveformBox.addEventListener("pointerup", () => {
+        isDragging = false;
+      });
+
+      waveformBox.addEventListener("pointerleave", () => {
+        hoverRatio = null;
+        drawWaveform();
+      });
+
+      waveformBox.addEventListener("keydown", (e) => {
+        const duration = audio.duration || audioDuration;
+        if (!duration) return;
+        if (e.key === "ArrowRight") {
+          audio.currentTime = Math.min(duration, audio.currentTime + 5);
+        } else if (e.key === "ArrowLeft") {
+          audio.currentTime = Math.max(0, audio.currentTime - 5);
+        }
+        syncLyrics();
+        drawWaveform();
+      });
+
+      skipBackBtn.addEventListener("click", () => {
+        audio.currentTime = Math.max(0, audio.currentTime - 10);
+        syncLyrics();
+        drawWaveform();
+      });
+
+      skipFwdBtn.addEventListener("click", () => {
+        const duration = audio.duration || audioDuration || 0;
+        audio.currentTime = Math.min(duration, audio.currentTime + 10);
+        syncLyrics();
+        drawWaveform();
+      });
+
+      loopBtn.addEventListener("click", () => {
+        audio.loop = !audio.loop;
+        loopBtn.classList.toggle("active", audio.loop);
+        loopBtn.setAttribute("aria-pressed", String(audio.loop));
+      });
+
+      function updateVolumeIcons() {
+        const isMuted = audio.muted || audio.volume === 0;
+        volOnIcon.style.display = isMuted ? "none" : "block";
+        volOffIcon.style.display = isMuted ? "block" : "none";
+      }
+
+      volumeSlider.addEventListener("input", () => {
+        audio.volume = Number(volumeSlider.value);
+        audio.muted = audio.volume === 0;
+        updateVolumeIcons();
+      });
+
+      muteBtn.addEventListener("click", () => {
+        audio.muted = !audio.muted;
+        updateVolumeIcons();
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      syncLyrics();
+      loadRealWaveform();
+    })();
+  </script>
+</body>
+</html>

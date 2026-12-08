@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lab Environment Monitor</title>
+  <style>
+    :root {
+      --bg: #fffbfc;
+      --surface: #ffffff;
+      --text: #3b1d2e;
+      --muted: #7c586b;
+      --border: #f5d0e3;
+      --primary: #ec4899;
+      --primary-dark: #db2777;
+      --soft: #fdf2f8;
+      --ok: #16a34a;
+      --warn: #e11d48;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, #ffffff 0%, #fff5f9 48%, #fce7f3 100%);
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.08);
+    }
+
+    .sensor-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sensor-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0.35rem 0 0.15rem;
+    }
+
+    .sensor-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+    }
+
+    canvas {
+      width: 100%;
+      height: 230px;
+      display: block;
+    }
+
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .toggle-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .toggle-btn.on {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .threshold-box {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .threshold-box input {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .alert-banner {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .alert-banner.high {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    @media (max-width: 860px) {
+      .sensors-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .sensors-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="../index.html#projects" class="back-link">&larr; Back to Portfolio</a>
+      <span class="status-pill"><span class="status-dot"></span> <span id="streamStatus">LIVE TELEMETRY</span></span>
+    </div>
+
+    <h1>Smart Lab Environment Monitor</h1>
+    <p class="subtitle">Interactive Computer Engineering sensor dashboard with live telemetry simulation and threshold alerts.</p>
+
+    <div class="sensors-grid">
+      <div class="card">
+        <div class="sensor-label">Temperature</div>
+        <div class="sensor-value" id="tempVal">26.4&deg;C</div>
+        <div class="sensor-sub">DHT22 Sensor</div>
+      </div>
+      <div class="card">
+        <div class="sensor-label">Humidity</div>
+        <div class="sensor-value" id="humVal">58%</div>
+        <div class="sensor-sub">Relative Humidity</div>
+      </div>
+      <div class="card">
+        <div class="sensor-label">Air Quality</div>
+        <div class="sensor-value" id="airVal">Good</div>
+        <div class="sensor-sub" id="ppmVal">410 PPM</div>
+      </div>
+      <div class="card">
+        <div class="sensor-label">Lab Light</div>
+        <div class="sensor-value" id="luxVal">420 lx</div>
+        <div class="sensor-sub">BH1750 Sensor</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card">
+        <h2>Temperature Trend (&deg;C)</h2>
+        <canvas id="trendChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Lab Controls &amp; Alerts</h2>
+        <div class="control-row">
+          <span>Live Sensor Stream</span>
+          <button type="button" class="toggle-btn on" id="streamBtn">Running</button>
+        </div>
+        <div class="control-row">
+          <span>Exhaust Fan / Cooling</span>
+          <button type="button" class="toggle-btn" id="fanBtn">Off</button>
+        </div>
+        <div class="control-row">
+          <span>Lab Overhead Lights</span>
+          <button type="button" class="toggle-btn on" id="lightBtn">On</button>
+        </div>
+
+        <div class="threshold-box">
+          <label for="thresholdSlider">Alert Threshold: <strong id="thresholdLabel">28.0&deg;C</strong></label>
+          <input type="range" id="thresholdSlider" min="22" max="34" step="0.5" value="28">
+        </div>
+
+        <div class="alert-banner" id="alertBanner">
+          All sensors within normal operating range.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let temp = 26.4;
+    let hum = 58;
+    let ppm = 410;
+    let streaming = true;
+    let fanOn = false;
+    let lightOn = true;
+    const history = [25.8, 26.0, 26.1, 26.3, 26.2, 26.5, 26.4, 26.3, 26.4];
+
+    const canvas = document.getElementById("trendChart");
+    const ctx = canvas.getContext("2d");
+    const thresholdSlider = document.getElementById("thresholdSlider");
+    const thresholdLabel = document.getElementById("thresholdLabel");
+    const alertBanner = document.getElementById("alertBanner");
+    const streamBtn = document.getElementById("streamBtn");
+    const fanBtn = document.getElementById("fanBtn");
+    const lightBtn = document.getElementById("lightBtn");
+
+    function drawChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const minT = 20;
+      const maxT = 35;
+      const pad = 20;
+
+      // Grid lines
+      ctx.strokeStyle = "#f5d0e3";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 3; i++) {
+        const y = pad + (i / 3) * (h - pad * 2);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Threshold line
+      const thresh = Number(thresholdSlider.value);
+      const ty = h - pad - ((thresh - minT) / (maxT - minT)) * (h - pad * 2);
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "#e11d48";
+      ctx.beginPath();
+      ctx.moveTo(0, ty);
+      ctx.lineTo(w, ty);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Trend line
+      ctx.strokeStyle = "#db2777";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      history.forEach((val, idx) => {
+        const x = (idx / (history.length - 1)) * (w - pad * 2) + pad;
+        const y = h - pad - ((val - minT) / (maxT - minT)) * (h - pad * 2);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Dots
+      ctx.fillStyle = "#ec4899";
+      history.forEach((val, idx) => {
+        const x = (idx / (history.length - 1)) * (w - pad * 2) + pad;
+        const y = h - pad - ((val - minT) / (maxT - minT)) * (h - pad * 2);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function updateUI() {
+      document.getElementById("tempVal").textContent = `${temp.toFixed(1)}°C`;
+      document.getElementById("humVal").textContent = `${Math.round(hum)}%`;
+      document.getElementById("ppmVal").textContent = `${Math.round(ppm)} PPM`;
+      document.getElementById("airVal").textContent = ppm < 500 ? "Good" : "Moderate";
+      document.getElementById("luxVal").textContent = lightOn ? "420 lx" : "45 lx";
+
+      const thresh = Number(thresholdSlider.value);
+      thresholdLabel.textContent = `${thresh.toFixed(1)}°C`;
+
+      if (temp >= thresh) {
+        alertBanner.className = "alert-banner high";
+        alertBanner.textContent = `Warning: Temperature (${temp.toFixed(1)}°C) exceeded threshold (${thresh.toFixed(1)}°C)!`;
+      } else {
+        alertBanner.className = "alert-banner";
+        alertBanner.textContent = "All sensors within normal operating range.";
+      }
+
+      drawChart();
+    }
+
+    setInterval(() => {
+      if (!streaming) return;
+      const drift = fanOn ? -0.35 : (Math.random() - 0.42) * 0.7;
+      temp = Math.min(34, Math.max(21, temp + drift));
+      hum = Math.min(75, Math.max(42, hum + (Math.random() - 0.5) * 2));
+      ppm = Math.min(620, Math.max(360, ppm + (fanOn ? -12 : (Math.random() - 0.45) * 18)));
+      history.push(Number(temp.toFixed(1)));
+      if (history.length > 14) history.shift();
+      updateUI();
+    }, 1500);
+
+    streamBtn.addEventListener("click", () => {
+      streaming = !streaming;
+      streamBtn.classList.toggle("on", streaming);
+      streamBtn.textContent = streaming ? "Running" : "Paused";
+      document.getElementById("streamStatus").textContent = streaming ? "LIVE TELEMETRY" : "PAUSED";
+    });
+
+    fanBtn.addEventListener("click", () => {
+      fanOn = !fanOn;
+      fanBtn.classList.toggle("on", fanOn);
+      fanBtn.textContent = fanOn ? "On" : "Off";
+    });
+
+    lightBtn.addEventListener("click", () => {
+      lightOn = !lightOn;
+      lightBtn.classList.toggle("on", lightOn);
+      lightBtn.textContent = lightOn ? "On" : "Off";
+      updateUI();
+    });
+
+    thresholdSlider.addEventListener("input", updateUI);
+    window.addEventListener("resize", drawChart);
+    updateUI();
+  </script>
+</body>
+</html>

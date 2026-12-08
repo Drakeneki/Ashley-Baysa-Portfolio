@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<body background="photo2.jpeg">
+  <marquee behavior="scroll"><h2>Survey Form</h2></marquee>
+
+
+
+<form>
+  <label for="fname">Name:</label>
+  <input type="text" id="fname" name="fname"><br>
+
+  <label for="course">Course:</label>
+  <input type="text" id="course" name="course"><br>
+
+  <label for="year">Year:</label>
+  <input type="text" id="year" name="year"><br>
+
+  <label for="section">Section:</label>
+  <input type="text" id="section" name="section"><br>
+
+  <label for="birthday">Birthday:</label>
+  <input type="text" id="birthday" name="birthday"><br>
+
+  <label for="address">Address:</label>
+  <input type="text" id="address" name="address"><br>
+
+  <label>Gender:</label>
+  <input type="radio" id="male" name="gender" value="male">
+  <label for="male">Male</label>
+  <input type="radio" id="female" name="gender" value="female">
+  <label for="female">Female</label><br>
+
+  <p>What is your favorite subject? Choose only 2.</p>
+  <input type="checkbox" id="subj1" name="subject" onclick="checkLimit(this)">
+  <label for="subj1">CpE 311-Logic Circuits and Design</label><br>
+  
+  <input type="checkbox" id="subj2" name="subject" onclick="checkLimit(this)">
+  <label for="subj2">CpE 314 – Intro to HDL</label><br>
+  
+  <input type="checkbox" id="subj3" name="subject" onclick="checkLimit(this)">
+  <label for="subj3">CpE 312 – Basic Occupational Health and Safety</label><br>
+  
+  <input type="checkbox" id="subj4" name="subject" onclick="checkLimit(this)">
+  <label for="subj4">CpE 001- Data Structures and Algorithm</label><br>
+
+  <p>Any Comments/Suggestions:</p>
+  <textarea id="comments" name="comments" rows="4" cols="50"></textarea><br>
+
+  <input type="submit" value="SUBMIT">
+  <input type="reset" value="CANCEL">
+</form>
+
+<script>
+  function checkLimit(element) {
+    var checkboxes = document.getElementsByName('subject');
+    var count = 0;
+    for (var i = 0; i < checkboxes.length; i++) {
+      if (checkboxes[i].checked) count++;
+    }
+    if (count > 2) {
+      alert("You can only choose 2 subjects!");
+      element.checked = false;
+    }
+  }
+</script>
+
+</body>
+  <img src="photo.jpeg" alt="photo" width="200">
+</html>

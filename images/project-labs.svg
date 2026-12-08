@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="CpE Elective 1 Web Development Lab Activities Preview">
+  <defs>
+    <linearGradient id="labBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="#180d14"/>
+  <rect x="30" y="24" width="580" height="332" rx="12" fill="url(#labBg)"/>
+  <rect x="30" y="24" width="580" height="34" rx="12" fill="#2b1724"/>
+  <circle cx="52" cy="41" r="6" fill="#ef4444"/>
+  <circle cx="72" cy="41" r="6" fill="#f59e0b"/>
+  <circle cx="92" cy="41" r="6" fill="#10b981"/>
+  <rect x="120" y="32" width="320" height="18" rx="9" fill="#4a263c"/>
+  <text x="280" y="45" text-anchor="middle" font-family="monospace" font-size="10" fill="#fbcfe8">activities/ (Activities 1 - 10)</text>
+
+  <text x="64" y="92" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#be185d">CpE Elective 1 Lab Activities</text>
+  <text x="64" y="116" font-family="system-ui, sans-serif" font-size="13" fill="#7c586b">Chronological Archive &bull; HTML5, CSS3, Tables, Calendars &amp; Forms</text>
+
+  <rect x="64" y="134" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="80" y="155" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">01</text>
+  <text x="106" y="155" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Activity 1: HTML Headings</text>
+
+  <rect x="330" y="134" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="346" y="155" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">06</text>
+  <text x="372" y="155" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Activity 6: HTML Lists</text>
+
+  <rect x="64" y="178" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="80" y="199" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">02</text>
+  <text x="106" y="199" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Activity 2: Text Formatting</text>
+
+  <rect x="330" y="178" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="346" y="199" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">07</text>
+  <text x="372" y="199" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Activity 7: Birth Month Table</text>
+
+  <rect x="64" y="222" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="80" y="243" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">03</text>
+  <text x="106" y="243" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Activity 3: Achievements &amp; Goals</text>
+
+  <rect x="330" y="222" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="346" y="243" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">08</text>
+  <text x="372" y="243" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Activity 8: 2026 PH Calendar</text>
+
+  <rect x="64" y="266" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="80" y="287" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">04-05</text>
+  <text x="122" y="287" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">Goals &amp; Autobiography</text>
+
+  <rect x="330" y="266" width="246" height="34" rx="8" fill="#ffffff" stroke="#f5d0e3"/>
+  <text x="346" y="287" font-family="monospace" font-size="12" font-weight="700" fill="#ec4899">09-10</text>
+  <text x="388" y="287" font-family="system-ui, sans-serif" font-size="12" fill="#3b1d2e">HTML Forms &amp; Survey</text>
+
+  <text x="64" y="330" font-family="monospace" font-size="12" fill="#be185d">10 Chronological Laboratory Outputs &bull; Ready to Launch</text>
+</svg>

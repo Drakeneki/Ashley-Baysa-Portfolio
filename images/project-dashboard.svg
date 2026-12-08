@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Student Academic Portal Project Preview">
+  <rect width="640" height="380" fill="#0f172a"/>
+  <rect x="30" y="24" width="580" height="332" rx="12" fill="#f8fafc"/>
+  <rect x="30" y="24" width="150" height="332" rx="12" fill="#1e293b"/>
+  <text x="55" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#38bdf8">CpE Portal</text>
+  <rect x="48" y="88" width="114" height="28" rx="6" fill="#0284c7"/>
+  <text x="62" y="107" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Dashboard</text>
+  <rect x="48" y="126" width="114" height="28" rx="6" fill="#334155"/>
+  <text x="62" y="145" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">Students</text>
+  <rect x="48" y="164" width="114" height="28" rx="6" fill="#334155"/>
+  <text x="62" y="183" font-family="system-ui, sans-serif" font-size="12" fill="#cbd5e1">Grades DB</text>
+  <!-- Cards -->
+  <rect x="204" y="50" width="180" height="84" rx="10" fill="#e0f2fe"/>
+  <text x="220" y="78" font-family="system-ui, sans-serif" font-size="12" fill="#0369a1">Enrolled Students</text>
+  <text x="220" y="114" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">1,248</text>
+  <rect x="404" y="50" width="180" height="84" rx="10" fill="#dcfce7"/>
+  <text x="420" y="78" font-family="system-ui, sans-serif" font-size="12" fill="#15803d">Active Courses</text>
+  <text x="420" y="114" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a">24</text>
+  <!-- Table -->
+  <rect x="204" y="156" width="380" height="170" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="204" y="156" width="380" height="36" rx="10" fill="#f1f5f9"/>
+  <text x="224" y="179" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">Student ID</text>
+  <text x="330" y="179" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">Subject</text>
+  <text x="490" y="179" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">Grade</text>
+  <text x="224" y="220" font-family="monospace" font-size="12" fill="#475569">2024-0104</text>
+  <text x="330" y="220" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">CpE Elective 1</text>
+  <text x="490" y="220" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#16a34a">1.25</text>
+  <line x1="220" y1="238" x2="568" y2="238" stroke="#e2e8f0"/>
+  <text x="224" y="264" font-family="monospace" font-size="12" fill="#475569">2024-0118</text>
+  <text x="330" y="264" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Logic Circuits</text>
+  <text x="490" y="264" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#16a34a">1.50</text>
+</svg>

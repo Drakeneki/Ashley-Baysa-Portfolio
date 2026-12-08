@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CpE Student &amp; Grade Tracker</title>
+  <style>
+    :root {
+      --bg: #fffbfc;
+      --surface: #ffffff;
+      --text: #3b1d2e;
+      --muted: #7c586b;
+      --border: #f5d0e3;
+      --primary: #ec4899;
+      --primary-dark: #db2777;
+      --soft: #fdf2f8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #e11d48;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, #ffffff 0%, #fff5f9 48%, #fce7f3 100%);
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.08);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 0.25rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.08);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.12rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border-radius: 9px;
+      border: none;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      width: 100%;
+      color: #fff;
+      background: linear-gradient(135deg, #f472b6, #db2777);
+    }
+
+    .btn-ghost {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-del {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      max-width: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.72rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .grade-pill.warn {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="../index.html#projects" class="back-link">&larr; Back to Portfolio</a>
+      <button type="button" class="btn btn-ghost" id="resetBtn">Reset Sample Data</button>
+    </div>
+
+    <h1>CpE Student &amp; Grade Tracker</h1>
+    <p class="subtitle">Add, search, and manage Computer Engineering course grades with live GWA computation.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Computed GWA</div>
+        <div class="stat-value" id="gwaValue">1.42</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Units</div>
+        <div class="stat-value" id="unitsValue">12</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Subjects Recorded</div>
+        <div class="stat-value" id="countValue">4</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <form class="card" id="gradeForm">
+        <h2>Add Course Record</h2>
+        <div class="form-group">
+          <label for="courseCode">Course Code</label>
+          <input type="text" id="courseCode" placeholder="e.g. CPE 305" required>
+        </div>
+        <div class="form-group">
+          <label for="subjectName">Subject Title</label>
+          <input type="text" id="subjectName" placeholder="e.g. Microprocessors" required>
+        </div>
+        <div class="form-group">
+          <label for="units">Units</label>
+          <select id="units">
+            <option value="1">1 Unit</option>
+            <option value="2">2 Units</option>
+            <option value="3" selected>3 Units</option>
+            <option value="4">4 Units</option>
+            <option value="5">5 Units</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="grade">Final Grade (1.00 - 5.00)</label>
+          <input type="number" id="grade" step="0.25" min="1.00" max="5.00" value="1.50" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Record</button>
+      </form>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <h2 style="margin:0;">Grade Records</h2>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search code or subject...">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Subject</th>
+                <th>Units</th>
+                <th>Grade</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cpe_grade_tracker_v1";
+    const DEFAULT_RECORDS = [
+      { id: 1, code: "CPE 301", subject: "CpE Elective 1 (Web Development)", units: 3, grade: 1.25 },
+      { id: 2, code: "CPE 302", subject: "Logic Circuits & Switching Theory", units: 3, grade: 1.50 },
+      { id: 3, code: "CPE 303", subject: "Data Structures & Algorithms", units: 3, grade: 1.25 },
+      { id: 4, code: "CPE 304", subject: "Database Management Systems", units: 3, grade: 1.50 }
+    ];
+
+    let records = loadRecords();
+
+    const recordsBody = document.getElementById("recordsBody");
+    const searchInput = document.getElementById("searchInput");
+    const gradeForm = document.getElementById("gradeForm");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [...DEFAULT_RECORDS];
+      } catch {
+        return [...DEFAULT_RECORDS];
+      }
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = records.filter(
+        (r) => r.code.toLowerCase().includes(query) || r.subject.toLowerCase().includes(query)
+      );
+
+      recordsBody.innerHTML = "";
+      filtered.forEach((rec) => {
+        const tr = document.createElement("tr");
+        const pillClass = rec.grade > 3.0 ? "grade-pill warn" : "grade-pill";
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(rec.code)}</strong></td>
+          <td>${escapeHtml(rec.subject)}</td>
+          <td>${rec.units}</td>
+          <td><span class="${pillClass}">${rec.grade.toFixed(2)}</span></td>
+          <td><button type="button" class="btn btn-del" data-id="${rec.id}">Delete</button></td>
+        `;
+        recordsBody.appendChild(tr);
+      });
+
+      const totalUnits = records.reduce((sum, r) => sum + r.units, 0);
+      const weightedSum = records.reduce((sum, r) => sum + r.units * r.grade, 0);
+      const gwa = totalUnits > 0 ? (weightedSum / totalUnits).toFixed(2) : "0.00";
+
+      document.getElementById("gwaValue").textContent = gwa;
+      document.getElementById("unitsValue").textContent = String(totalUnits);
+      document.getElementById("countValue").textContent = String(records.length);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    gradeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("courseCode").value.trim().toUpperCase();
+      const subject = document.getElementById("subjectName").value.trim();
+      const units = Number(document.getElementById("units").value);
+      const grade = Number(document.getElementById("grade").value);
+
+      if (!code || !subject || Number.isNaN(grade)) return;
+
+      records.push({ id: Date.now(), code, subject, units, grade });
+      saveRecords();
+      render();
+      gradeForm.reset();
+    });
+
+    recordsBody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-del");
+      if (!btn) return;
+      const id = Number(btn.getAttribute("data-id"));
+      records = records.filter((r) => r.id !== id);
+      saveRecords();
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+
+    resetBtn.addEventListener("click", () => {
+      records = [...DEFAULT_RECORDS];
+      saveRecords();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

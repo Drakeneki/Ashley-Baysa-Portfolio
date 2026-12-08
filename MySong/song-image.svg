@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Song Cover Art">
+  <defs>
+    <linearGradient id="coverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="20" fill="url(#coverGrad)"/>
+  <circle cx="150" cy="145" r="82" fill="#0f172a"/>
+  <circle cx="150" cy="145" r="56" fill="none" stroke="#334155" stroke-width="2"/>
+  <circle cx="150" cy="145" r="24" fill="#38bdf8"/>
+  <circle cx="150" cy="145" r="7" fill="#0f172a"/>
+  <text x="150" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">MY FAVORITE SONG</text>
+</svg>

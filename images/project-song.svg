@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Activity 11 My Favorite Song Webpage Preview">
+  <defs>
+    <linearGradient id="songBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="#0f172a"/>
+  <!-- Browser Window -->
+  <rect x="30" y="24" width="580" height="332" rx="12" fill="url(#songBg)"/>
+  <rect x="30" y="24" width="580" height="34" rx="12" fill="#1e293b"/>
+  <circle cx="52" cy="41" r="6" fill="#ef4444"/>
+  <circle cx="72" cy="41" r="6" fill="#f59e0b"/>
+  <circle cx="92" cy="41" r="6" fill="#10b981"/>
+  <rect x="120" y="32" width="320" height="18" rx="9" fill="#334155"/>
+  <text x="280" y="45" text-anchor="middle" font-family="monospace" font-size="10" fill="#cbd5e1">MySong/song.html</text>
+  <!-- Page Content -->
+  <text x="64" y="96" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#00008b">My Favorite Song</text>
+  <text x="64" y="126" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#1e293b">Song Title: Midnight Coding</text>
+  <text x="64" y="150" font-family="system-ui, sans-serif" font-size="14" fill="#334155">Artist: Lo-Fi Beats Studio</text>
+  <!-- Album Cover -->
+  <rect x="64" y="168" width="110" height="110" rx="10" fill="#1d4ed8"/>
+  <circle cx="119" cy="223" r="36" fill="#0f172a"/>
+  <circle cx="119" cy="223" r="12" fill="#38bdf8"/>
+  <!-- Audio Controls -->
+  <rect x="200" y="210" width="360" height="46" rx="23" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <polygon points="225,223 225,243 243,233" fill="#0f172a"/>
+  <text x="258" y="238" font-family="monospace" font-size="12" fill="#334155">0:42 / 3:18</text>
+  <rect x="348" y="230" width="150" height="6" rx="3" fill="#cbd5e1"/>
+  <rect x="348" y="230" width="65" height="6" rx="3" fill="#0284c7"/>
+  <text x="200" y="192" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Listen to My Favorite Song (&lt;audio controls loop&gt;)</text>
+  <text x="64" y="325" font-family="monospace" font-size="12" fill="#0369a1">Activity 11: HTML5 Audio &amp; Media Integration</text>
+</svg>
